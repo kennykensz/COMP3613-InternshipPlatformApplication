@@ -6,6 +6,9 @@ class User(db.Model):
     username =  db.Column(db.String(20), nullable=False, unique=True)
     password = db.Column(db.String(256), nullable=False)
 
+    #couldn't get inheritance to work so I just added an optional role field in the interim
+    role = db.Column(db.String(20), nullable=True, default="student")
+
     def __init__(self, username, password):
         self.username = username
         self.set_password(password)

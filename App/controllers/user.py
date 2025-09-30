@@ -1,5 +1,8 @@
 from App.models import User
 from App.database import db
+from App.models import Student
+from App.models import Staff
+from App.models import Employer
 
 def create_user(username, password):
     newuser = User(username=username, password=password)
@@ -13,6 +16,7 @@ def get_user_by_username(username):
 
 def get_user(id):
     return db.session.get(User, id)
+
 
 def get_all_users():
     return db.session.scalars(db.select(User)).all()

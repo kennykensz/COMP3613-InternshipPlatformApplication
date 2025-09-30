@@ -2,7 +2,7 @@ import click, pytest, sys
 from flask.cli import with_appcontext, AppGroup
 
 from App.database import db, get_migrate
-from App.models import User
+from App.models import (User, Employer, InternshipPosition, Shortlist, Staff, Student)
 from App.main import create_app
 from App.controllers import ( create_user, get_all_users_json, get_all_users, initialize )
 
@@ -16,7 +16,32 @@ migrate = get_migrate(app)
 @app.cli.command("init", help="Creates and initializes the database")
 def init():
     initialize()
-    print('database intialized')
+    db.drop_all()
+    db.create_all()
+
+    # Users
+    user1 = User(username="alice", password="alice123")
+    user2 = User(username="bob", password="bob123")
+    user3 = User(username="carol", password="carol123")
+    db.session.add_all([user1, user2, user3])
+    db.session.commit()
+
+    # Internship Positions
+    internship1 = InternshipPosition(title="Software Intern", description="Work on backend systems", available=True)
+    internship2 = InternshipPosition(title="Marketing Intern", description="Assist marketing team", available=True)
+    db.session.add_all([internship1, internship2])
+    db.session.commit()
+
+    # Shortlist Entries
+    # Assume user1 and user2 are shortlisted for internship1
+    shortlist1 = Shortlist(student_id=user1.id, position_id=internship1.id, status="pending")
+    shortlist2 = Shortlist(student_id=user2.id, position_id=internship1.id, status="pending")
+    # user3 shortlisted for internship2
+    shortlist3 = Shortlist(student_id=user3.id, position_id=internship2.id, status="pending")
+    db.session.add_all([shortlist1, shortlist2, shortlist3])
+    db.session.commit()
+
+    print("Database initialized with sample users, internship positions, and shortlist entries!")
 
 '''
 User Commands
